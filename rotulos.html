@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rótulos em papel couchê · Gráfica Marçal</title><link rel="stylesheet" href="catalogo.css"><header><div class="head"><img id="brand" src="logo-marcal.png" width="132" height="56" alt="Gráfica Marçal"><nav class="catalogs" aria-label="Catálogos de produtos"><a href="index.html">Sacolas</a><a href="rotulos.html" aria-current="page">Rótulos</a><a href="taloes.html">Talões</a></nav><nav class="contacts" aria-label="Contato da gráfica"><a href="https://www.instagram.com/graficamarcall/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/5583996115805" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav></div></header><main><div class="mast"><h1>Rótulos em <em>papel couchê</em></h1><p>Compare os formatos e veja como sua arte fica no papel.</p></div>
+<article><div class="preview"><div class="model-choice"><label for="format">Formato do rótulo</label>
+<select id="format"><option data-width="20" data-height="10" data-rate="80">20 × 10 cm</option><option data-width="26" data-height="8" data-rate="90">26 × 8 cm</option><option data-width="36" data-height="8" data-rate="95">36 × 8 cm</option></select></div>
+<figure><div class="proof"><div id="sheet" class="sheet"><img id="art" alt="Prévia da marca no rótulo"></div></div>
+<figcaption><strong id="dimensions"></strong><span>Largura × altura</span></figcaption></figure>
+<div class="logo-tools"><input class="upload-input" id="file" type="file" accept="image/png,image/jpeg"><label for="file">Ver com minha arte</label><button id="reset" type="button" hidden>Restaurar logo Marçal</button><small id="feedback" role="status">Selecione uma imagem PNG ou JPG para simular a impressão.</small></div></div>
+<section class="quote"><h2>Monte seu orçamento</h2><label for="amount">Quantidade de rótulos</label><input id="amount" type="number" min="1000" step="1" value="1000" inputmode="numeric" aria-describedby="minimum"><small id="minimum">Pedido mínimo de 1.000 unidades.</small>
+<p class="rate" id="rate"></p><div class="total"><span>Total estimado</span><strong id="total" aria-live="polite"></strong></div><a id="order-link" class="action" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a><details><summary>Conferir mensagem</summary><p id="message"></p></details></section></article></main><footer><div class="location"><div><h2>Onde estamos</h2><address>Rua Ivo Soares, 101<br>Roger · João Pessoa, PB</address><nav class="footer-contact" aria-label="Contatos da gráfica"><a href="https://wa.me/5583996115805" target="_blank" rel="noopener noreferrer">Falar com a gráfica</a><a href="https://www.instagram.com/graficamarcall/" target="_blank" rel="noopener noreferrer">Ver trabalhos no Instagram</a></nav></div><iframe title="Localização da Gráfica Marçal na Rua Ivo Soares, 101" src="https://maps.google.com/maps?q=Rua%20Ivo%20Soares%2C%20101%2C%20Roger%2C%20Jo%C3%A3o%20Pessoa%20-%20PB%2C%20Brasil&amp;t=m&amp;z=17&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></footer><script>
+const byId=id=>document.getElementById(id);
+const format=byId('format'),amount=byId('amount'),art=byId('art'),sheet=byId('sheet'),file=byId('file');
+const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+function refresh(){
+ const option=format.selectedOptions[0],{width,height,rate}=option.dataset;
+ sheet.style.width=(width/40*100)+'%';
+ sheet.style.height=(height/23*100)+'%';
+ byId('dimensions').textContent=option.text;
+ byId('rate').textContent=money.format(rate)+' por milheiro';
+ const count=amount.valueAsNumber;
+ const valid=Number.isInteger(count)&&count>=1000&&Number.isSafeInteger(count*rate*100);
+ const total=valid?money.format(Math.round(count*rate/10)/100):'—';
+ byId('total').textContent=total;
+ const msg=valid?'Olá! Gostaria de um orçamento para '+count.toLocaleString('pt-BR')+' rótulos em papel couchê de '+option.text+', a '+money.format(rate)+' por milheiro. A estimativa é de '+total+'. Podem confirmar o valor e o prazo?':'Informe uma quantidade inteira a partir de 1.000.';
+ byId('message').textContent=msg;
+ const link=byId('order-link');link.setAttribute('aria-disabled',String(!valid));
+ if(valid)link.href='https://wa.me/5583996115805?text='+encodeURIComponent(msg);else link.removeAttribute('href');
+}
+format.onchange=amount.oninput=refresh;
+function confirmAmount(){if(!Number.isFinite(amount.valueAsNumber)||amount.valueAsNumber<1000)amount.value=1000;refresh()}
+amount.onblur=confirmAmount;amount.onkeydown=e=>{if(e.key==='Enter')confirmAmount()};
+let activeUrl=null,revision=0;
+function restore(){
+ revision++;art.src=byId('brand').src;sheet.classList.remove('custom');byId('reset').hidden=true;
+ if(activeUrl)URL.revokeObjectURL(activeUrl);activeUrl=null;
+}
+restore();refresh();
+byId('reset').onclick=()=>{restore();byId('feedback').textContent='Logo Marçal restaurada.'};
+file.onchange=async()=>{
+ const selected=file.files[0];if(!selected)return;
+ file.value='';const request=++revision;
+ if(!['image/png','image/jpeg'].includes(selected.type)){byId('feedback').textContent='Escolha uma imagem PNG ou JPG.';return}
+ const url=URL.createObjectURL(selected);
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  if(request!==revision)return;
+  const previous=activeUrl;art.src=url;activeUrl=url;if(previous)URL.revokeObjectURL(previous);
+  sheet.classList.add('custom');byId('reset').hidden=false;byId('feedback').textContent='Sua arte está na prévia. O arquivo fica no seu navegador.';
+ }catch{if(request===revision)byId('feedback').textContent='Não foi possível abrir a imagem. Tente outro arquivo.'}
+ finally{if(activeUrl!==url)URL.revokeObjectURL(url)}
+};
+</script></html>
