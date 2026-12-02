@@ -32,3 +32,6 @@ body{background:#f8f7f2;color:#152e37}.mast h1,.quote h2,.location h2{font-famil
 .about h3{margin:1.5rem 0 .6rem}
 .production-list{columns:4 12rem;column-gap:2rem;margin:.5rem 0 1.25rem;padding:0;list-style:none}
 .production-list li{break-inside:avoid;padding:.25rem 0 .25rem .8rem;border-inline-start:2px solid var(--line)}
+
+.unit-choice{display:grid;gap:.35rem;max-width:24rem;margin:1.2rem 0 .75rem;font-weight:650}
+.unit-choice select{width:100%;min-height:44px;padding:.5rem .8rem;border:1px solid #869a9e;border-radius:.45rem;background:white}
