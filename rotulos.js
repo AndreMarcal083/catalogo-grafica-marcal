@@ -30,6 +30,9 @@ function refresh(){
  byId('minimum').textContent=valid?'Pedido mínimo de 1.000 unidades.':quantidade.aviso();
  const total=valid?money.format(Math.round(count*rate/10)/100):'—';
  byId('total').textContent=total;
+ const adicionar=document.getElementById("budget-add");
+ adicionar.disabled=!valid;
+ adicionar.onclick=()=>adicionarAoOrcamento({nome:"Rótulo em couchê · "+option.text, qtd:count, minimo:MINIMO, centavos:Number(rate)*100, base:1000}, adicionar);
  const msg=valid?'Olá! Gostaria de um orçamento para '+count.toLocaleString('pt-BR')+' rótulos em papel couchê de '+option.text+', a '+money.format(rate)+' por milheiro. A estimativa é de '+total+'. Podem confirmar o valor e o prazo?':'Informe uma quantidade inteira a partir de 1.000.';
  byId('message').textContent=msg;
  for(const id of ['order-link','dock-go']){const link=byId(id);link.setAttribute('aria-disabled',String(!valid));if(valid)link.href=linkOrcamento(msg);else link.removeAttribute('href')}

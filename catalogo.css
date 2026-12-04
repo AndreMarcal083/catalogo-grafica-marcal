@@ -100,3 +100,13 @@ body{background:#f8f7f2;color:#152e37}.mast h1,.quote h2,.location h2{font-famil
  .dock-actions .action{text-align:center}
  body:has(.dock) footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 }
+
+.budget{padding-block:2rem;max-width:58rem}
+.budget-row{border-bottom:1px solid var(--line);padding:1rem 0;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.budget-row h2{flex-basis:100%;font-size:1.1rem}
+.budget-row input{width:8rem}
+.budget-row button,#budget-add,[data-pad]{padding:.65rem 1rem;border:1px solid var(--blue);border-radius:.5rem;background:white;color:var(--blue);font-weight:650}
+.budget-notice{display:block;margin-block:.5rem}
+#budget-summary{margin-top:1.5rem}
+#budget-summary strong{font-size:1.4rem}
+.head .catalogs{flex-wrap:wrap}
