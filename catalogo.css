@@ -35,3 +35,68 @@ body{background:#f8f7f2;color:#152e37}.mast h1,.quote h2,.location h2{font-famil
 
 .unit-choice{display:grid;gap:.35rem;max-width:24rem;margin:1.2rem 0 .75rem;font-weight:650}
 .unit-choice select{width:100%;min-height:44px;padding:.5rem .8rem;border:1px solid #869a9e;border-radius:.45rem;background:white}
+
+/* ===== Melhorias: celular, prévias e resumo do orçamento ===== */
+/* Campo de quantidade com − e +, para usar com o polegar */
+.qfield label,.quote>label[for=amount]{display:block;font-weight:650}
+.qty-control{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;margin:5px 0;border:1px solid #aebfc2;border-radius:6px;overflow:hidden;background:white}
+.qty-control button{border:0;background:#eef3f1;color:var(--blue);font-size:1.4rem;font-weight:700;min-height:46px;padding:0}
+.qty-control button:hover{background:#dfe9e6}
+.qty-control input{min-width:0;width:100%;min-height:46px;margin:0;border:0;border-inline:1px solid var(--line);border-radius:0;text-align:center;font-size:1.1rem;font-variant-numeric:tabular-nums;padding:8px 4px}
+.qty-control input[aria-invalid=true]{color:#9a2f22;background:#fff4f1}
+.qty-control:focus-within{outline:3px solid #1185a4;outline-offset:2px}
+.qty-control :focus-visible{outline:0}
+.quote [aria-invalid=true]~small,small[aria-live].erro{color:#9a2f22}
+
+/* Escolha do modelo: select com anterior/próximo */
+.select-step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+.select-step select{margin:5px 0}
+.select-step button{min-height:46px;border:1px solid #aebfc2;border-radius:6px;background:white;color:var(--blue);font-size:1.5rem;font-weight:700;padding:0}
+.select-step button:hover{background:var(--wash)}
+
+/* Unidade de atendimento junto da quantidade, alinhada à esquerda */
+.quote .unit-choice{margin:16px 0 4px;max-width:none}
+.quote #unit{text-align:left}
+
+/* Logo do cliente: limite explicado junto ao botão */
+.logo-tools small{margin-top:2px}
+#logo-limit{color:var(--ink)}
+
+/* Rótulos: formatos na mesma escala, contornos e cotas */
+.proof{position:relative;display:block}
+.frame,.ghost{position:absolute;left:12%;top:50%;transform:translateY(-50%)}
+.frame .sheet{width:100%;height:100%}
+.ghost{border:1.5px dashed #5f7d82;border-radius:2px;pointer-events:none;z-index:2}
+.dim-w,.dim-h{position:absolute;display:flex;align-items:center;justify-content:center;color:#2b443b;font-size:.8rem;font-weight:650;font-variant-numeric:tabular-nums;pointer-events:none}
+.dim-w{left:0;right:0;top:-30px;height:19px;align-items:flex-start;border:1.5px solid #50695e;border-top:0}
+.dim-h{top:0;bottom:0;left:-30px;width:19px;align-items:flex-start;border:1.5px solid #50695e;border-right:0}
+.dim-w,.dim-h{background:none}
+.dim-w{text-shadow:0 0 4px #e9eeeb,0 0 4px #e9eeeb}
+.dim-h{writing-mode:vertical-rl;transform:rotate(180deg);text-shadow:0 0 4px #e9eeeb,0 0 4px #e9eeeb}
+
+/* Resumo fixo no celular: produto, quantidade, total e cidade */
+.dock{display:none}
+@media(max-width:780px){
+ .dock{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:white;border-top:2px solid var(--blue);padding:10px clamp(14px,4vw,24px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px #1c42491f}
+ .dock-info{display:grid;min-width:0}
+ .dock-info #dock-info{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dock-info strong{font-size:1.4rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.15}
+ .dock-info small{font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dock .action{margin:0;padding:12px 16px;white-space:nowrap;flex:none}
+ body:has(.dock) footer{padding-bottom:84px}
+ .head img{width:104px}
+ .row{grid-template-columns:1fr 1fr}
+}
+
+/* Talões: cidade de atendimento junto ao botão */
+.label-sizes .action small{color:#e3f0f3;margin-top:2px}
+.pad-stage{padding:10px 0}
+@media(max-width:380px){.dock .action{padding:12px 12px;font-size:.95rem}.dock-info small{font-size:.72rem}}
+.label-sizes .action small{font-weight:500}
+
+@media(max-width:780px){
+ .dock-actions{display:grid;justify-items:stretch;max-width:64%}
+ .dock-actions select{width:100%;min-height:44px;border:0;background:white;color:var(--blue);font-size:.875rem;cursor:pointer}
+ .dock-actions .action{text-align:center}
+ body:has(.dock) footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+}
