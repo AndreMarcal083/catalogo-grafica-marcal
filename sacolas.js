@@ -213,7 +213,7 @@ const modelos={
 let model='M2';
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const cm=n=>n.toLocaleString('pt-BR');
-const MINIMO=30;
+const MINIMO=300;
 const select = el('model');
 for (const group of ['PP', 'M', 'G']) {
  const section = document.createElement('optgroup');
@@ -332,12 +332,12 @@ function update(){
 
  const q=quantidade.valor(),u=b.prices[el('paper').selectedIndex]+30*el('ink').selectedIndex,valid=Number.isInteger(q)&&q>=MINIMO&&Number.isSafeInteger(q*u);
  quantity.setAttribute('aria-invalid', String(!valid));
- el('qty-help').textContent=valid?'Pedido mínimo de 30 sacolas por tamanho.':quantidade.aviso();
+ el('qty-help').textContent=valid?'Pedido mínimo de 300 sacolas por tamanho.':quantidade.aviso();
  el('preco-unitario').textContent=brl(u)+' por unidade';el('total').textContent=valid?brl(q*u):'—';
  const adicionar=document.getElementById("budget-add");
  adicionar.disabled=!valid;
  adicionar.onclick=()=>adicionarAoOrcamento({nome: "Sacola "+model+" · "+dimensions+" · "+el("paper").value+" · "+el("ink").value, qtd:q, minimo:MINIMO, centavos:u, base:1}, adicionar);
- const message=valid?'Olá! Gostaria de um orçamento para '+q+' sacolas '+model+' ('+dimensions+'), em papel '+el('paper').value+', com impressão '+el('ink').value.toLowerCase()+'. A estimativa foi de '+brl(q*u)+'. Podem confirmar o valor e o prazo?':'Informe uma quantidade inteira a partir de 30 sacolas por tamanho.';
+ const message=valid?'Olá! Gostaria de um orçamento para '+q+' sacolas '+model+' ('+dimensions+'), em papel '+el('paper').value+', com impressão '+el('ink').value.toLowerCase()+'. A estimativa foi de '+brl(q*u)+'. Podem confirmar o valor e o prazo?':'Informe uma quantidade inteira a partir de 300 sacolas por tamanho.';
  el('msg').textContent=message;
  for(const id of ['wa','dock-go']){const a=el(id);a.setAttribute('aria-disabled',String(!valid));if(valid)a.href=linkOrcamento(message);else a.removeAttribute('href')}
  el('dock-info').textContent=model+' · '+(valid?q.toLocaleString('pt-BR'):'—')+' un.';el('dock-total').textContent=valid?brl(q*u):'—';

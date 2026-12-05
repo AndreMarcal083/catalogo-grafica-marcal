@@ -8,8 +8,9 @@ function quantidadePermitida(qtd, minimo) {
 function lerItens() {
   try {
     const dados = JSON.parse(sessionStorage.getItem(chaveOrcamento) || '[]');
-    return dados.filter(i => i && typeof i.nome === 'string' && [30,100,1000].includes(i.minimo)
-      && quantidadePermitida(i.qtd, i.minimo) && Number.isSafeInteger(i.centavos) && i.centavos > 0 && [1,1000].includes(i.base));
+    return dados.filter(i => i && typeof i.nome === 'string' && [30,300,100,1000].includes(i.minimo)
+      && quantidadePermitida(i.qtd, i.minimo === 300 ? 30 : i.minimo) && Number.isSafeInteger(i.centavos) && i.centavos > 0 && [1,1000].includes(i.base))
+      .map(i => i.minimo === 30 ? {...i, minimo:300} : i);
   } catch { return []; }
 }
 
@@ -76,7 +77,7 @@ function renderizarOrcamento() {
     campo.value = item.qtd;
     linha.querySelector('small').textContent = 'Mínimo de '+item.minimo.toLocaleString('pt-BR')+' unidades';
     const valor = linha.querySelector('strong');
-    valor.textContent = moedaOrcamento(subtotal(item));
+    valor.textContent = campo.validity.valid ? moedaOrcamento(subtotal(item)) : "—";
     campo.oninput = () => {
       if (campo.validity.valid) {
         item.qtd = campo.valueAsNumber;
