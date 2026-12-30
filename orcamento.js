@@ -108,6 +108,7 @@ function configurarPagina({min,passo,lista,inicial}){
     botao.disabled=!ok;
   }
   modelo.onchange=()=>{desenhar();atualizar()};
+  if(pagina==="sacolas") montarSeletorSacolas(modelo,lista);
   for(const controle of document.querySelectorAll('#paper,#ink,#qty')) controle.oninput=atualizar;
   for(const [nome,delta] of [['minus',-passo],['plus',passo]]){
     el(nome).onclick=()=>{

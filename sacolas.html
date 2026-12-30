@@ -22,8 +22,13 @@
 </h1>
 <article>
 <section class="panel sacolas">
-<label>Modelo · altura × frente × lateral<select id="model"></select>
-</label>
+<fieldset class="bag-picker">
+<legend>Escolha o tamanho da sacola</legend>
+<div class="bag-groups" id="bag-groups" role="group" aria-label="Grupo de tamanhos"></div>
+<div class="bag-columns" aria-hidden="true"><span>Modelo</span><span>Altura × frente × lateral</span><span>Formato</span></div>
+<div id="bag-models" role="radiogroup" aria-label="Modelos de sacola"></div>
+</fieldset>
+<select id="model" aria-label="Modelo selecionado" hidden></select>
 <div class="stage" id="drawing">
 </div><strong id="dims"></strong>
 <div class="tools"><button id="choose">Simular minha logo</button>

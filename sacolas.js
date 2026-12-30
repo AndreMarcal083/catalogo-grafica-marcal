@@ -210,3 +210,67 @@ const modelos={
   ]
  }
 };
+
+function montarSeletorSacolas(selecao, modelos) {
+  const grupos = el('bag-groups');
+  const linhas = el('bag-models');
+  const ultimaEscolha = new Map();
+
+  function escolher(codigo) {
+    selecao.value = codigo;
+    selecao.dispatchEvent(new Event('change'));
+  }
+
+  function mostrarGrupo(prefixo, codigos, atual) {
+    ultimaEscolha.set(prefixo, atual);
+    for (const botao of grupos.children) {
+      botao.setAttribute('aria-pressed', String(botao.value === prefixo));
+    }
+    linhas.replaceChildren();
+    for (const codigo of codigos) {
+      const modelo = modelos[codigo];
+      const linha = document.createElement('label');
+      linha.className = 'bag-row';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'modelo-sacola';
+      radio.value = codigo;
+      radio.checked = codigo === atual;
+      radio.onchange = () => {
+        ultimaEscolha.set(prefixo, codigo);
+        escolher(codigo);
+      };
+      const identificador = document.createElement('span');
+      identificador.append(radio, codigo);
+      const dimensoes = document.createElement('span');
+      dimensoes.textContent = medidas(modelo);
+      const formato = document.createElement('span');
+      formato.textContent = modelo.format;
+      linha.append(identificador, dimensoes, formato);
+      linhas.append(linha);
+    }
+  }
+
+  for (const [prefixo, nome] of [['PP', 'Pequenas'], ['M', 'Médias'], ['G', 'Grandes']]) {
+    const codigos = Object.keys(modelos).filter(codigo => codigo.startsWith(prefixo));
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.value = prefixo;
+    botao.setAttribute('aria-label', nome + ', ' + codigos.length + ' modelos');
+    botao.setAttribute('aria-pressed', 'false');
+    const longo = document.createElement('span');
+    longo.className = 'bag-long';
+    longo.textContent = nome;
+    const curto = document.createElement('span');
+    curto.className = 'bag-short';
+    curto.textContent = prefixo;
+    botao.append(longo, curto, ' · ' + codigos.length);
+    botao.onclick = () => {
+      const codigo = ultimaEscolha.get(prefixo) || codigos[0];
+      mostrarGrupo(prefixo, codigos, codigo);
+      escolher(codigo);
+    };
+    grupos.append(botao);
+    if (codigos.includes(selecao.value)) mostrarGrupo(prefixo, codigos, selecao.value);
+  }
+}
