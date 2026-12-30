@@ -11,22 +11,15 @@ function nomeUnidade() {
   return unidade.selectedOptions[0].text;
 }
 
-const seletorMovel = document.getElementById('dock-unit');
-if (seletorMovel) {
-  seletorMovel.addEventListener('change', () => {
-    unidade.value = seletorMovel.value;
-    unidade.dispatchEvent(new Event('change'));
-  });
-}
-
 function atualizarContatos() {
-  if (seletorMovel) seletorMovel.value = unidade.value;
+
   for (const contato of document.querySelectorAll('[data-unit-link]')) {
+    if(contato.closest("header")) contato.setAttribute("aria-label","WhatsApp de "+nomeUnidade());
     const mensagem = new URL(contato.href).searchParams.get('text');
     contato.href = linkOrcamento(mensagem);
   }
   for (const rotulo of document.querySelectorAll('[data-unit-name]')) {
-    rotulo.textContent = nomeUnidade();
+    rotulo.textContent = nomeUnidade().split(' –')[0];
   }
 }
 
@@ -66,46 +59,7 @@ function erroArquivoLogo(arquivo) {
   return '';
 }
 
-/* ---------- Campo de quantidade com pedido mínimo ---------- */
-// Aceita 350, 1000 e 1.000. Vírgula, sinal, letras ou ponto fora do lugar são inválidos
-// e bloqueiam o orçamento. O cliente corrige o valor antes de pedir orçamento.
-function prepararQuantidade({ input, menos, mais, minimo, passo, aoMudar }) {
-  const MAXIMO = 9999999;
-  const formatar = n => n.toLocaleString('pt-BR');
 
-  function valor() {
-    const texto = input.value.trim();
-    if (!/^(\d+|\d{1,3}(\.\d{3})+)$/.test(texto)) return NaN;
-    const n = Number(texto.replace(/\./g, ''));
-    return n <= MAXIMO ? n : NaN;
-  }
-  function confirmar() {
-    const n = valor();
-    if (Number.isFinite(n) && n >= minimo) input.value = formatar(n);
-    aoMudar();
-  }
-  function mover(delta) {
-    const n = valor();
-    const base = Number.isFinite(n) ? n : minimo;
-    input.value = formatar(Math.min(MAXIMO, Math.max(minimo, base + delta)));
-    aoMudar();
-  }
-
-  input.addEventListener('input', aoMudar);
-  input.addEventListener('blur', confirmar);
-  input.addEventListener('change', confirmar);
-  input.addEventListener('keydown', evento => {
-    if (evento.key === 'Enter') { evento.preventDefault(); confirmar(); }
-    else if (evento.key === 'ArrowUp') { evento.preventDefault(); mover(passo); }
-    else if (evento.key === 'ArrowDown') { evento.preventDefault(); mover(-passo); }
-  });
-  menos.addEventListener('click', () => mover(-passo));
-  mais.addEventListener('click', () => mover(passo));
-  function aviso() {
-    if (Number.isFinite(valor()) || !input.value.trim()) {
-      return 'Digite uma quantidade inteira a partir de ' + formatar(minimo) + '.';
-    }
-    return 'Use um número inteiro entre ' + formatar(minimo) + ' e ' + formatar(MAXIMO) + '. Exemplo: 1500 ou 1.500.';
-  }
-  return { valor, aviso };
-}
+window.visualViewport?.addEventListener('resize',()=>{
+  document.body.classList.toggle('teclado',window.visualViewport.height < innerHeight-120);
+});
