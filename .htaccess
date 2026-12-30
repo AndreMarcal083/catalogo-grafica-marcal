@@ -1,0 +1,20 @@
+# Segurança do catálogo (Hostinger: Apache/LiteSpeed)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Força HTTPS (exige o SSL ativo no painel)
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Não publica pasta de documentos nem arquivos ocultos (.git etc.)
+  RewriteRule ^(docs(/|$)|\.(?!well-known/)) - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; frame-src https://maps.google.com https://www.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=2592000" "expr=%{HTTPS} == 'on'"
+</IfModule>

@@ -43,7 +43,11 @@ function recuperar(i){
 function ler(){
   try {
     const dados=JSON.parse(sessionStorage.getItem(chave)||'[]');
-    return dados.map((i,n)=>({...recuperar(i),id:i?.id||'antigo-'+n})).filter(i=>i.tipo);
+    if(!Array.isArray(dados)) throw new Error('formato');
+    // Dados do navegador não são confiáveis: descarta itens malformados.
+    return dados
+      .filter(i=>Number.isFinite(i?.qtd)&&typeof i.nome==='string'&&i.nome.length<=200)
+      .map((i,n)=>({...recuperar(i),id:typeof i.id==='string' && /^[0-9]{1,20}$/.test(i.id)?i.id:'antigo-'+n}));
   }catch{el('error').textContent='Não foi possível recuperar o orçamento desta aba.';return []}
 }
 let itens=ler();
@@ -130,7 +134,8 @@ function configurarPagina({min,passo,lista,inicial}){
       const file=arquivo.files[0];
       if(!file)return;
       arquivo.value='';
-      const pedido=++versao,erro=erroArquivoLogo(file);
+      const pedido=++versao,erro=await erroArquivoLogo(file);
+      if(pedido!==versao)return;
       if(erro){el('feedback').textContent=erro;return}
       const url=URL.createObjectURL(file),img=new Image();
       try{
@@ -148,6 +153,10 @@ function configurarPagina({min,passo,lista,inicial}){
     if(anterior){
       if(salvar(itens.map(i=>i===anterior?{...item,id}:i))) location.href='orcamento.html';
     }else{
+      if(itens.length>=100){
+        el('error').textContent='O orçamento já tem 100 itens. Revise os itens antes de adicionar outro.';
+        return;
+      }
       if(!salvar([...itens,{...item,id:String(Date.now())}]))return;
       el('added').textContent=numero(item.qtd)+' × '+item.nome+' — '+moeda(subtotal(item));
       dialogo.showModal();
